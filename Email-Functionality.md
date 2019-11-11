@@ -19,3 +19,4 @@ The site is capable of sending the following emails:
     * if DEBUG == TRUE - the email is sent to the first ADMIN in the ADMINS list - because it's not unusual for testing to be with unusual user accounts and not the tester's own account.
  * Contact us - we have a contact form that can be dropped onto any CMS page as a plugin.  This one go to the settings file for USER_CONTACT_RECIPIENT_ADDRESSES - regardless of DEBUG mode, since it can be set explicitly to insiders.
 
+Also - if the user has "STAGE=local" in their env variables, the system will do logging instead of actual sending email.
