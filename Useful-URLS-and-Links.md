@@ -1,3 +1,5 @@
+# Test Server
+https://burlesque-expo-stage.us.aldryn.io/
 # BIDDING Paths	
 <table>
 <tr>
