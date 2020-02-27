@@ -1,0 +1,142 @@
+### How To...
+
+In order to grant a user privileges, you yourself must have the ability to login to the Admin section of the GBE website (http://gbeadmin.webfactional.com/admin/).  If you're already logged into your GBE account, and have 'Staff' permissions, you'll be able to get there.
+
+Once on the admin page, go to click on the link _Users_ in the pane **Auth** (the first box) to get a list of registered users. 
+Click on the one that you'd like to modify. 
+You will see a section for "Groups" and a list of groups that you can add (or remove). Each of the Groups corresponds to a set of privileges: Act Review; Ticketing; etc.  Make the changes you wish to (add or remove Groups), and click **Save** in the lower right corner of the page.  That user now has those privileges and those pages will appear in the **Special** menu for that user.
+
+Current groups are:
+* Act Reviewers
+* Act Coordinator
+* Class Reviewers
+* Class Coordinator
+* Volunteer Reviewers
+* Volunteer Coordinator
+* Vendor Reviewers
+* Vendor Coordinator
+* Scheduling Mavens
+* Tech Crew
+* Technical Director
+* Ticketing - Admin
+* Ticketing - Edit Item
+* Ticketing - Transactions
+* Registrar
+
+## What does what, right now
+
+Special Menu items:
+
+from django.core.urlresolvers import reverse
+
+* Contact...
+    * Bidders By Email
+        * Act Coordinator
+        * Class Coordinator
+        * Costume Coordinator
+        * Vendor Coordinator
+        * Volunteer Coordinator
+    * Roles By Email
+        * Act Coordinator
+        * Class Coordinator
+        * Producer
+        * Registrar
+        * Schedule Mavens
+        * Staff Lead
+        * Technical Director
+        * Volunteer Coordinator
+* Manage...
+    * Email Templates
+        * Act Coordinator
+        * Class Coordinator
+        * Costume Coordinator
+        * Scheduling Mavens
+        * Vendor Coordinator
+        * Volunteer Coordinator
+    * Tickets',
+        * Ticketing - Admin
+        * Ticket Transactions
+        * Ticketing - Transactions
+    * Users',
+        * Act Coordinator
+        * Class Coordinator
+        * Costume Coordinator
+        * Registrar
+        * Staff Lead
+        * Ticketing - Admin
+        * Vendor Coordinator
+        * Volunteer Coordinator
+* Report
+    * Most Reports - NOTE - underneath this, there is yet another layer of complexity, as these reports were jammed in a long time ago, so different reports on this page have different access rights.
+        * Act Coordinator
+        * Class Coordinator
+        * Costume Coordinator
+        * Vendor Coordinator
+        * Volunteer Coordinator
+        * Tech Crew
+        * Scheduling Mavens
+        * Staff Lead
+        * Ticketing - Admin
+        * Registrar
+    * Class Evaluations Report
+        * Class Coordinator
+    * Class Interest Report
+        * Class Coordinator
+        * Scheduling Mavens
+    * Print Schedules
+        * Act Coordinator
+        * Class Coordinator
+        * Vendor Coordinator
+        * Volunteer Coordinator
+        * Scheduling Mavens
+        * Staff Lead
+        * Ticketing - Admin
+        * Registrar
+    * Volunteer Staffing Reports
+        * Act Coordinator
+        * Class Coordinator
+        * Costume Coordinator
+        * Vendor Coordinator
+        * Volunteer Coordinator
+        * Tech Crew
+        * Scheduling Mavens
+        * Staff Lead
+        * Ticketing - Admin
+        * Registrar
+* Review',
+    * Acts
+        * Act Reviewers
+        * Act Coordinator
+    * Act Tech Info
+        * Tech Crew
+    * Classes',
+        * Class Reviewers
+        * Class Coordinator
+    * Costumes',
+        * Costume Reviewers
+        * Costume Coordinator
+    * Proposals
+        * Class Coordinator
+    * Vendors
+        * Vendor Reviewers
+        * Vendor Coordinator
+    * Volunteers
+        * Volunteer Reviewers
+        * Volunteer Coordinator
+        * Staff Lead
+* Schedule
+    * All Events
+        * Scheduling Mavens
+    * Acts
+        * Act Coordinator
+        * Scheduling Mavens
+    * Export
+        * Class Coordinator
+        * Scheduling Mavens
+
+The deepest set of bullets is a group that can be assigned to give this access.
+
+There are usually 3 levels of checks:
+1. The display of something on the special menu - which is controlled by the logic above
+2. A separate check when loading the page - SHOULD be exactly the same as #1 - I have regressive tests for this, and consider it a bug when that's not working.
+3. Particular capabilities on the page - one role may see something that another does not.  Example - Reviewers vs. Coordinators - both can get the list of bids.  But you have to be a Reviewer to load the detailed bid (and review it) and you have to ALSO have coordinator to change the bid state.  That can also include loading sub pages.  That stuff isn't well documented or easy to dig out, and it's unique to each feature.
