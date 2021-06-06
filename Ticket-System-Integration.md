@@ -20,4 +20,24 @@ All of the Eventbrite integration relies on 2 data points:
 
 If you attempt a manual "Sync" via either of the management pages previously mentioned, the system will attempt to walk you through it if any data is missing, but the way to set up this system is as follows:
 
-1. Go to "/admin/ticketing/eventbritesettings/" - 
+1. Go to "/admin/ticketing/eventbritesettings/" - there should be no more than 2 entries:
+   - test/live - the test or live hosted sites.  This should be configured to the ACTUAL Eventbrite account.  Test is a direct replica of live and data is periodically synced to test, so it has the same settings as live.
+   - local/debug - the setting for developers machines - this is an account of truly irrelevant data used for test purposes only.
+
+2. Select the correct environment or if it's not there add a new one.
+
+3. Set Oauth - log into https://www.eventbrite.com/account-settings/ 
+* Go to your account settings (icon in the upper right corner, pull down, select)
+* Choose Developer Links -> API Keys from the left hand sidebar.
+* If no key is listed, choose "Create API Key".  If a key is listed, use "Show API Key".  Create will walk you through giving information for creating a key.  In either case, be sure that the organization that you will be using for event creation is attached to the key.
+* Copy the "Private Key" and paste it into the Oath entry in the GBE Eventbrite Settings page (from 2)
+* Select the right environment (as explained in 1).
+* Save it.  
+
+yes - there is no organization set yet, bear with me...
+
+4. Set Organization ID - there's no easy way to see what this id is in the Eventbrite GUI.  So go to Special -> Manage -> Tickets and press Sync. If Oauth (step 3) has been configured correctly, then a list of organizations within the account will appear at the top of the page, choose the ID that fits with the name you want.  If there's no match, you should review the organizations available with the given Oauth token in step 3.  Copy the long integer for that item, and paste it into the organization ID field of the target environment eventbrite setting.
+
+Save it (again).
+
+5. Test it - go back to Special -> Manage -> Tickets - press "Sync with Ticketing System" again.  This time, if all goes well, you'll get a green success message showing the # of events and # of tickets that were uploaded.  Check that these 2 numbers are what you expect when you look at EB.  You should have that many events (upper right -> Manage My Events) for the organizer of the organization id.  And there should be as many tickets as you have made (click on the event listing, and check the "Tickets" item in the sidebar).  That includes any tickets, including hidden ones.
