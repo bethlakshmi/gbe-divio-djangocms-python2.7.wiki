@@ -43,3 +43,22 @@ Save it (again).
 5. Test it - go back to Special -> Manage -> Tickets - press "Sync with Ticketing System" again.  This time, if all goes well, you'll get a green success message showing the # of events and # of tickets that were uploaded.  Check that these 2 numbers are what you expect when you look at EB.  You should have that many events (upper right -> Manage My Events) for the organizer of the organization id.  And there should be as many tickets as you have made (click on the event listing, and check the "Tickets" item in the sidebar).  That includes any tickets, including hidden ones.
 
 **You're done!!**  It's not a bad plan to reset that Oauth Token once and a while.  But this will keep working as long as both Eventbrite and GBE believe the Oauth token and Organizer are there.
+
+## Setting up Paypal:
+
+Is super easy.  Go to:
+
+/admin/ticketing/paypalsettings/
+
+Put in the email address of the account that should receive the money.
+
+CAVEAT - this assumes that you've also configured bids with "tickets" manually in BPT - so please do that.  The Act Fees and Vendor Fees will show what's currently configured and give you a preview of what the bidder will see.
+
+## Setting up Brown Paper Tickets:
+
+Is done here:
+
+/admin/ticketing/brownpapersettings/
+
+The developer token and client username are elements that are connected to the BPT account.  Someday I'll write better instructions.  Last Poll Time can be suspicious - it's the last time we actually uploaded anything, not the last time the script or manual sync was run.
+
