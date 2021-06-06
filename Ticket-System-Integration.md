@@ -41,3 +41,5 @@ yes - there is no organization set yet, bear with me...
 Save it (again).
 
 5. Test it - go back to Special -> Manage -> Tickets - press "Sync with Ticketing System" again.  This time, if all goes well, you'll get a green success message showing the # of events and # of tickets that were uploaded.  Check that these 2 numbers are what you expect when you look at EB.  You should have that many events (upper right -> Manage My Events) for the organizer of the organization id.  And there should be as many tickets as you have made (click on the event listing, and check the "Tickets" item in the sidebar).  That includes any tickets, including hidden ones.
+
+**You're done!!**  It's not a bad plan to reset that Oauth Token once and a while.  But this will keep working as long as both Eventbrite and GBE believe the Oauth token and Organizer are there.
