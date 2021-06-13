@@ -62,3 +62,15 @@ Is done here:
 
 The developer token and client username are elements that are connected to the BPT account.  Someday I'll write better instructions.  Last Poll Time can be suspicious - it's the last time we actually uploaded anything, not the last time the script or manual sync was run.
 
+# Syncing Functionality
+
+## Eventbrite
+
+EventBrite is the latest integration, and it builds on the others and lessons learned.  Event brite includes a concept of "Organization" - the organization_id is the corner stone of how syncing is done.  Event, Ticket Class, and Orders (in the Eventbrite vernacular) are synced respectively to TicketingEvent, TicketItem and Transaction.  The Profile in Eventbrite is matched to a Purchaser and User in ticketing through the email of the eventbrite purchaser and the BPT_Email of the user.  
+
+We have two management pages in Special - Tickets and Ticket Transactions - the Sync buttons of these to pages syncs the Events/Ticket Items and the Transactions, respectively.  Once a data point has been synced, it is no longer ever synced again, even after updates in EB.  These two buttons sync separate sections of the system - and give a fair number of configuration tips, and error messages.  If BPT and EB are both turned to "active_sync" in their settings - then both systems will be synced simultaneously with these two buttons.
+
+Lastly - the command "python manage.py sync_eb_transactions" will do the effect of BOTH of these sync buttons and sync everything chained to this organization id automatically.  If run on a command line, it will report logs and system output.  It is meant to be linked into a cron job..
+
+## Brown Paper Tickets
+
