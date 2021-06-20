@@ -1,0 +1,7 @@
+Users can sign up with an email, and a password.  We don't do an email validity check (ie, mail them a confirmation code to activate the account).  We do have the following safeties:
+* Google "are you a robot" checkbox to reduce the chances of bot registration
+* A case-insensitive email check - if the user is legitimately trying to create an account because they forgot their password, the site will send them a password reset link.
+* A check to https://www.stopforumspam.com/ - where we send the potential email address to see if the user is on this list.  We're not nuanced - if the user was ever on the list, we will fail.  Note - this check fails open - if we can't get to stopforumspam because it's down or something else is wrong, we'll allow the user to register.  There's not a lot of nuance in this check - this is pretty naive.  The one operationalization is that if it fails to connect with the site, it will mail the admins, so we will know if a "fail open" case occurred.
+
+The latter would be the most likely cause of a user compliant - if a user's email has been pirated, and is being used in a way that got them on this list - they may not know and they could get our fairly unclear user error message and contact us.  This would be something to check when fixing a user issue.  The workaround would be to generate a user account for them on the admin, instruct them to reset their password and setup their profile info.
+
