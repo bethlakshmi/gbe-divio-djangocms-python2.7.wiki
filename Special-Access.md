@@ -23,6 +23,10 @@ Current groups are:
 * Ticketing - Transactions
 * Registrar
 
+Also - we have the following special roles that come about from relationships that are not User assigned to Group in the admin:
+* Staff Lead - user is set as a Staff Area's Staff Lead in any current/future conference Staff Area
+* Technical Director, Producer, Stage Manager (SM is NEW Jun 2021) - user is assigned this role in the event, and gets permissions from the role.
+
 ## What does what, right now
 
 Special Menu items:
@@ -37,14 +41,15 @@ from django.core.urlresolvers import reverse
         * Vendor Coordinator
         * Volunteer Coordinator
     * Roles By Email
-        * Act Coordinator
-        * Class Coordinator
-        * Producer
-        * Registrar
-        * Schedule Mavens
-        * Staff Lead
-        * Technical Director
-        * Volunteer Coordinator
+        * **Act Coordinator** - can email the following person to event relationships "Performer", "Stage Manager", "Technical Director", "Producer"
+        * **Class Coordinator** - can email the following person to event relationships "Interested", "Panelist", "Teacher", "Moderator"
+        * **Producer** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
+        * **Registrar** - can email any role
+        * **Schedule Mavens** - can email any role
+        * **Staff Lead** - can email the following person to event relationships "Volunteer", "Stage Manager", "Technical Director"
+        * **Stage Manager** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
+        * **Technical Director** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
+        * **Volunteer Coordinator** - can email the following person to event relationships "Interested", "Volunteer", "Staff Lead", "Stage Manager"
 * Manage...
     * Email Templates
         * Act Coordinator
