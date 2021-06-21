@@ -41,15 +41,15 @@ from django.core.urlresolvers import reverse
         * Vendor Coordinator
         * Volunteer Coordinator
     * Roles By Email
-        * **Act Coordinator** - can email the following person to event relationships "Performer", "Stage Manager", "Technical Director", "Producer"
+        * **Act Coordinator** - can email the following person to event relationships "Performer", "Stage Manager", "Technical Director", "Producer".  Can only email roles associated with shows.
         * **Class Coordinator** - can email the following person to event relationships "Interested", "Panelist", "Teacher", "Moderator"
-        * **Producer** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
-        * **Registrar** - can email any role
-        * **Schedule Mavens** - can email any role
-        * **Staff Lead** - can email the following person to event relationships "Volunteer", "Stage Manager", "Technical Director"
-        * **Stage Manager** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
-        * **Technical Director** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer"
-        * **Volunteer Coordinator** - can email the following person to event relationships "Interested", "Volunteer", "Staff Lead", "Stage Manager"
+        * **Producer** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer".  Can only email roles associated with shows.
+        * **Registrar** - can email any role, any event
+        * **Schedule Mavens** - can email any role, any event
+        * **Staff Lead** - can email the following person to event relationships "Volunteer", "Stage Manager", "Technical Director". Can email any event.
+        * **Stage Manager** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer". Can only email roles associated with shows.
+        * **Technical Director** - can email the following person to event relationships "Performer", "Volunteer", "Staff Lead", "Stage Manager", "Technical Director", "Producer". Can only email roles associated with shows.
+        * **Volunteer Coordinator** - can email the following person to event relationships "Interested", "Volunteer", "Staff Lead", "Stage Manager".  Can email any event.
 * Manage...
     * Email Templates
         * Act Coordinator
