@@ -145,3 +145,13 @@ There are usually 3 levels of checks:
 1. The display of something on the special menu - which is controlled by the logic above
 2. A separate check when loading the page - SHOULD be exactly the same as #1 - I have regressive tests for this, and consider it a bug when that's not working.
 3. Particular capabilities on the page - one role may see something that another does not.  Example - Reviewers vs. Coordinators - both can get the list of bids.  But you have to be a Reviewer to load the detailed bid (and review it) and you have to ALSO have coordinator to change the bid state.  That can also include loading sub pages.  That stuff isn't well documented or easy to dig out, and it's unique to each feature.
+
+*Show Management Dashboard*
+
+There's a lot going on here and the level of permission granularity is more complicated than many pages.  Here's what it is:
+
+Right now the role to permission is HARD CODED in the django view - my goal (after the Expo) is to make a flexible system so that the permission & what it does is in the code, but what role gets what permission (and what person gets what role) is configurable via Django Admin.  These permissions are somewhat segmented in the hopes of this being Test Case 1
+
+<table>
+<th><td>Permission</td><td>Granted to</td><td>Meaning</td></th>
+</table>
