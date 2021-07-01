@@ -150,8 +150,36 @@ There are usually 3 levels of checks:
 
 There's a lot going on here and the level of permission granularity is more complicated than many pages.  Here's what it is:
 
-Right now the role to permission is HARD CODED in the django view - my goal (after the Expo) is to make a flexible system so that the permission & what it does is in the code, but what role gets what permission (and what person gets what role) is configurable via Django Admin.  These permissions are somewhat segmented in the hopes of this being Test Case 1
+Right now the role to permission is HARD CODED in the django view - my goal (after the Expo) is to make a flexible system so that the permission & what it does is in the code, but what role gets what permission (and what person gets what role) is configurable via Django Admin.  These permissions are somewhat segmented in the hopes of this being Test Case 1.
+
+"Blanket Roles" are roles that are generally assigned via Django Admin.  They don't align with any one thing (like an Event).  "Per area/event" roles were designed to be achieved by being set as either a Staff Area Lead (Staff Lead), or as a role within in an event (any other role).  It may be possible to get crazy and assign an event role AS a blanket role through the django admin - the code is consistent enough that it will either work, or it won't... but I haven't really designed for that.
 
 <table>
-<th><td>Permission</td><td>Granted to</td><td>Meaning</td></th>
+<td>Permission</td><td>Granted to</td><td>Meaning</td>
+<tr>
+<td>View Permission (view_perm)</td>
+<td>Blanket roles: Act Coordinator, Scheduling Mavens,<br>
+Per area/event roles: Staff Lead, Stage Manager, Technical Director, Producer</td>
+<td>Lets the user load the page.  All act and volunteer info automatically shown.  Can also see act tech info.  Can't change state in any way without more permissions.</td>
+</tr>
+<tr>
+<td>Schedule Act Permission (schedule_act_perm)</td>
+<td>Blanket roles: Scheduling Mavens,<br>
+Per area/event roles: Producer, Stage Manager</td>
+<td>User can set the order of the acts.</td>
+</tr>
+<tr><td>Change Act Tech Permission (change_tech_perm)</td>
+<td>Blanket roles: Technical Director, Producer, Stage Manager</td>
+<td>Provides the button that lets the user edit act tech info.  A fussy point of engineering - the act tech info edit page must have the same permissions or this won't work.</td>
+</tr>
+<tr>
+<td>Cross Show Scope (cross_show_scope)</td>
+<td>Blanket roles: Act Coordinator, Scheduling Mavens, Staff Lead</td>
+<td>Controls what the user can see in the tabs for the shows - if a role has this permission, they are able to see all shows for the active conference.</td>
+</tr>
+<tr>
+<td>Rebook Permission (rebook_perm)</td>
+<td>Blanket roles: Scheduling Mavens, Act Coordinator<br>Per Event roles: Producer</td>
+<td>User can assign an act to another show.</td>
+</tr>
 </table>
