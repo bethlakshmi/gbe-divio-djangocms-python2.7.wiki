@@ -170,7 +170,7 @@ Per area/event roles: Producer, Stage Manager</td>
 </tr>
 <tr><td>Change Act Tech Permission (change_tech_perm)</td>
 <td>Blanket roles: Technical Director, Producer, Stage Manager</td>
-<td>Provides the button that lets the user edit act tech info.  A fussy point of engineering - the act tech info edit page must have the same permissions or this won't work.</td>
+<td>Provides the button that lets the user edit act tech info.  A fussy point of engineering - the act tech info edit page must have the same permissions or this won't work.  This ALSO includes the ability to remove an act from a show.  That seemed like a similar echelon of runtime management.</td>
 </tr>
 <tr>
 <td>Cross Show Scope (cross_show_scope)</td>
@@ -180,6 +180,6 @@ Per area/event roles: Producer, Stage Manager</td>
 <tr>
 <td>Rebook Permission (rebook_perm)</td>
 <td>Blanket roles: Scheduling Mavens, Act Coordinator<br>Per Event roles: Producer</td>
-<td>User can assign an act to another show.</td>
+<td>User can assign an act to another show and adjust the casting (section) - ie Featuring, Hosted by... etc.</td>
 </tr>
 </table>
