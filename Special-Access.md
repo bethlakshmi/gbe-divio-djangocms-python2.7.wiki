@@ -146,7 +146,7 @@ There are usually 3 levels of checks:
 2. A separate check when loading the page - SHOULD be exactly the same as #1 - I have regressive tests for this, and consider it a bug when that's not working.
 3. Particular capabilities on the page - one role may see something that another does not.  Example - Reviewers vs. Coordinators - both can get the list of bids.  But you have to be a Reviewer to load the detailed bid (and review it) and you have to ALSO have coordinator to change the bid state.  That can also include loading sub pages.  That stuff isn't well documented or easy to dig out, and it's unique to each feature.
 
-*Show Management Dashboard*
+### Show Management Dashboard
 
 There's a lot going on here and the level of permission granularity is more complicated than many pages.  Here's what it is:
 
