@@ -160,7 +160,7 @@ Right now the role to permission is HARD CODED in the django view - my goal (aft
 <td>View Permission (view_perm)</td>
 <td>Blanket roles: Act Coordinator, Scheduling Mavens,<br>
 Per area/event roles: Staff Lead, Stage Manager, Technical Director, Producer</td>
-<td>Lets the user load the page.  All act and volunteer info automatically shown.  Can also see act tech info.  Can't change state in any way without more permissions.</td>
+<td>Lets the user load the page.  All act and volunteer info automatically shown.  Can also see act tech info.  Can't change state in any way without more permissions.<br><br>Also this lets any user who sees this page send email - both to Performers & Volunteers, and individual performers and volunteers with permissions as said in the email topics in the special menu above.  Extended Email Individual privileges to include all roles mentioned here.</td>
 </tr>
 <tr>
 <td>Schedule Act Permission (schedule_act_perm)</td>
