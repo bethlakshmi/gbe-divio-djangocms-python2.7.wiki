@@ -154,6 +154,8 @@ Right now the role to permission is HARD CODED in the django view - my goal (aft
 
 "Blanket Roles" are roles that are generally assigned via Django Admin.  They don't align with any one thing (like an Event).  "Per area/event" roles were designed to be achieved by being set as either a Staff Area Lead (Staff Lead), or as a role within in an event (any other role).  It may be possible to get crazy and assign an event role AS a blanket role through the django admin - the code is consistent enough that it will either work, or it won't... but I haven't really designed for that.
 
+The Staff Lead role is rather weird - it's more or less a "Blanket Role" in what it can get to, but I tried to make the navigation be more like an event role.  That means that the button to get to the show dashboard will only show up on the user's landing page if the Staff Lead is working a volunteer shift within a current show.  But they may have access to privileges regardless of which area they are in.  There's a ticket to clean this up later.
+
 <table>
 <td>Permission</td><td>Granted to</td><td>Meaning</td>
 <tr>
@@ -181,5 +183,10 @@ Per area/event roles: Producer, Stage Manager</td>
 <td>Rebook Permission (rebook_perm)</td>
 <td>Blanket roles: Scheduling Mavens, Act Coordinator<br>Per Event roles: Producer</td>
 <td>User can assign an act to another show and adjust the casting (section) - ie Featuring, Hosted by... etc.</td>
+</tr>
+<tr>
+<td>Approve Volunteer Permission (approve_volunteers)</td>
+<td>Blanket roles: Scheduling Mavens, Act Coordinator, Staff Lead<br>Per Event roles: Producer, Stage Manager, Technical Director</td>
+<td>User can approve, waitlist or reject volunteers that have volunteered for show slots.</td>
 </tr>
 </table>
