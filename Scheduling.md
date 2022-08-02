@@ -50,3 +50,53 @@ Shows are extra special - they also have a "Dashboard" button that lets a whole 
 
 # Bulk Copy
 
+This was built to save a LOT of clicking and editing, and cut/copy/pasting.
+
+​​​​​​Bulk copy lets you pick a staff area, show or any event, and copy it & all it’s volunteer shifts (or any other event type) to another conference on a given day.  It’s started by selecting the copy icon to the right of the desired Staff Area or in the Action column of the desired event.  (See image below)
+
+**Step 1 - pick the conference and staff area or event to copy from.**
+
+**RECOMMENDATION**: 
+Bulk is most useful if you copy a staff area, or a parent event with a lot of sub events.  Staff Areas and Shows, in particular, are like containers aggregating a bunch of other volunteer areas or (in the case of Shows) rehearsal slots.  
+
+![Screen Shot 2022-08-01 at 9 40 58 AM](https://user-images.githubusercontent.com/4542707/182389621-81d9dbff-6c58-4ac0-8105-6f8f24d300cc.png)
+
+**Step 2 (below) - Pick the target (destination) for your copy.  **
+
+The target has to be within an active/upcoming conference.  Conferences that have been set to "completed" are not eligible for copying (can't change the past!).
+
+_Option 1 - copy TO a target staff area or event_
+
+This is only useful if you already have something set up in the active conference.  When copying, the system assumes you're copying between the same thing - ie, if you are copying events within a staff area, then it assumes you want to copy to another staff area.  If you are copying a show or other parent event, then it assumes the target is another event.  Option 1 gives you a list of what's available.  If the list is empty, this is not a viable option, use option 2.
+
+The most likely case of this is for something that is already being promoted - for example, we often create the show events early in the conference lifecycle to start promoting them for act submission.  But we set up rehearsal slots, and volunteer positions later on when the schedule gels.  At that time, we may want to copy *to* the already advertised shows from our past shows.  That's where this option is most useful.
+
+_Option 2 - copy from the top_
+
+This option creates the top level thing - staff area, or event - that you chose to copy, as well as all it's sub events (ie, children).
+
+The trick on this one is to pick the day that the first shifts start.  From there, the logic will match previous conference’s start day to the target conference’s start day.  For example:
+> Mostly our conferences start on Fridays, with a first reg desk shift at 2PM, and the second shift at 6, and then on Saturday, the first shift is 8 AM.
+> If you pick GBE 2023, and Thursday, the first Registration shift will be Thursday at 2, then the second is Thursday at 6, and then Friday at 8AM.  It’s usually easier to do that, and then minor edits later on.
+
+**ALSO** - it's required that you pick a default room.  Rooms have to be specifically affiliated with a conference, and only the rooms for upcoming conferences will be shown.
+
+![Screen Shot 2022-08-01 at 7 10 03 PM](https://user-images.githubusercontent.com/4542707/182390659-2141b4db-d5ba-40c8-8df7-3d0c0318d78b.png)
+
+**Step 3: Pick what you want to copy**
+
+The tool will pull up all the child slots for this staff area or event, and let you deselect any that you don’t want to copy.  This copy operation can be repeated, so it’s OK to deselect an event and then find you need it and copy it later.
+
+What’s shown on the list is what the dates of the copied events will be… so if my attempt to explain the math of step 2 confused the hell out of you… this should hopefully show you exactly what you’re getting.
+NOTE:  This is the point where a whole lot of changes are set in the system.  If you don’t want anything to happen, cancel now, by navigating away from this page.
+
+![Screen Shot 2022-08-01 at 7 18 07 PM](https://user-images.githubusercontent.com/4542707/182392688-58ba92b4-d46d-4942-8a0c-fd8aa0c6ff7d.png)
+
+ALSO NOTE - this is a wizard.  If you really don’t like what you’re getting, you can click on the “Coping - <staff area>” header it the top dark grey box, and you can repeat step 2, to get a different set of data.  No harm done.
+
+**Step 4 - Finishing**
+
+When the copy is done, you’ll be returned to the scheduling page for the target conference.  The series of green boxes shows every event that was copied. The filtered events show only the first day of the conference, so not every event may be shown in the table.
+
+![Screen Shot 2022-08-01 at 7 24 18 PM](https://user-images.githubusercontent.com/4542707/182392908-4298682c-0beb-4016-9e69-8a3a25a9ecda.png)
+
