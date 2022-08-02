@@ -12,4 +12,3 @@ The scheduling system has these types of events, each with some particular quali
 - Special Events 
 - Volunteer slots
 
-T=
