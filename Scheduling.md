@@ -119,19 +119,21 @@ Types define a lot of stuff, including:
 
 In doing a refactor, I realized a lot of this is hard coded and it deserved a giant table for non-coders.  Perhaps in the long run, we could refactor this into logic that is controllable in the database.  It would be a must-have for more than 1 conference to use it.  For us, we've never changed it, so it hardly seems necessary.
 
-| Type            | Calendar | Ticketing | Assignable Roles | Volunteer Slots |
-|-----------------|--------- | --------- | -----------------|-----------------|
-| Lecture         | Conference | "Most", and "Conference" |
-| Panel           | Conference | "Most", and "Conference" |
-| Workshop        | Conference | "Most", and "Conference" |
-| Movement        | Conference | "Most", and "Conference" |
-| Master          | General | individually ticketable |
+| Type            | Calendar | Ticketing | Assignable Roles | Volunteer Slots | Public User |
+|-----------------|--------- | --------- | -----------------|-----------------|-------------|
+| Lecture         | Conference | "Most", and "Conference" | 'Teacher' | No |
+| Panel           | Conference | "Most", and "Conference" | 'Moderator', 'Panelist' | No |
+| Workshop        | Conference | "Most", and "Conference" | 'Teacher' | No |
+| Movement        | Conference | "Most", and "Conference" | 'Teacher' | No |
+| Master          | General | individually ticketable | 'Teacher', 'Volunteer' | No |
 | Drop-in         | General | "Most", individually ticketable | 'Staff Lead', 'Teacher', 'Volunteer' | No |
-| Shows           | General | "Most", individually ticketable |
-| Special Events  | General | "Most", individually ticketable |
-| Volunteer slots | Volunteer | _None_ |
-| Rehearsal slots | _None_ | _None_ |
+| Shows           | General | "Most", individually ticketable | 'Producer', 'Technical Director', 'Stage Manager' | Yes |
+| Special Events  | General | "Most", individually ticketable | 'Staff Lead' | Yes |
+| Volunteer slots | Volunteer | _None_ | _None_ | No |
+| Rehearsal slots | _None_ | _None_ | _None_ | No |
+| Staff Area*     | _None_ | _None_ | 'Staff Lead' | Yes |
 
+**Staff Areas** - are not truly events, they are a way to collect events.  They don't have start/end times, but they can have a leader and a description.  A Staff area is mostly good for collecting volunteer slots - for example the Audio Director may want to have a way to look at all Audio volunteer slots for all shows.
 **Calendar** The Calendar refers to the publicly visible schedule of events.  
 - The Volunteer calendar shows up two ways - it can be displayed the same way as Conference and General with time flowing top to bottom, and events as blocks organized by start time.  Or as a left to right time view with blocks showing exactly how long an event is.  The latter is less mobile friendly, but easier to show what you are really committing to, so we use it as the Volunteer recruitment page.  No other event type has this type of display.
 - Rehearsal Slots are not on any calendar.
