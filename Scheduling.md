@@ -11,6 +11,7 @@ The scheduling system has these types of events, each with some particular quali
 - Shows
 - Special Events 
 - Volunteer slots
+- Rehearsal slots
 
 # Schedule Management
 _Current Permissions needed:_  'Scheduling Mavens', 'Admins'
@@ -99,4 +100,20 @@ ALSO NOTE - this is a wizard.  If you really don’t like what you’re getting,
 When the copy is done, you’ll be returned to the scheduling page for the target conference.  The series of green boxes shows every event that was copied. The filtered events show only the first day of the conference, so not every event may be shown in the table.
 
 ![Screen Shot 2022-08-01 at 7 24 18 PM](https://user-images.githubusercontent.com/4542707/182392908-4298682c-0beb-4016-9e69-8a3a25a9ecda.png)
+
+# Aspects of Event Type
+
+We base quite a lot of business logic around what "type" an event is.  In the code, this is now "event_style" just because "type" is a reserved word in Python.  In all user-facing pages (except Admin), it's "type".  An event can only have 1 type, and it MUST have a type.  
+
+Types define a lot of stuff, including:
+- what calendar the event shows up on
+- what tickets it tells users it's eligible for
+- how the system will let you assign people/roles to the event
+- whether the system will let you allocate volunteer slots or rehearsal slots to the event
+- how the system lets public users interact with the event
+
+"Public users" = users who have an account with us, but who have no other privileges.  This is the super set (ie a privileged or special user is also a public user)
+"Special users" = users who *are* interacting with the Expo in some approved/assigned/designated way.  This includes users given explicit privileges (like Act Coordinators), but in this context, it also means folks like teachers or performers - who are special during the time of the conference they are helping with, but then not special outside of that context.
+
+In doing a refactor, I realized a lot of this is hard coded and it deserved a giant table for non-coders.  Perhaps in the long run, we could refactor this into logic that is controllable in the database.  It would be a must-have for more than 1 conference to use it.  For us, we've never changed it, so it hardly seems necessary.
 
