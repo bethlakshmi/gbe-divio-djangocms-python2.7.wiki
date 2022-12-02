@@ -119,16 +119,25 @@ Types define a lot of stuff, including:
 
 In doing a refactor, I realized a lot of this is hard coded and it deserved a giant table for non-coders.  Perhaps in the long run, we could refactor this into logic that is controllable in the database.  It would be a must-have for more than 1 conference to use it.  For us, we've never changed it, so it hardly seems necessary.
 
-| Type            | Calendar |
-|-----------------|--------- |
-| Lecture         | 
-| Panel           | 
-| Workshop        | 
-| Movement        | 
-| Master          | 
-| Drop-in         | 
-| Shows           | 
-| Special Events  | 
-| Volunteer slots | 
-| Rehearsal slots | 
+| Type            | Calendar | Ticketing | Assignable Roles | Volunteer Slots |
+|-----------------|--------- | --------- | -----------------|-----------------|
+| Lecture         | Conference | "Most", and "Conference" |
+| Panel           | Conference | "Most", and "Conference" |
+| Workshop        | Conference | "Most", and "Conference" |
+| Movement        | Conference | "Most", and "Conference" |
+| Master          | General | individually ticketable |
+| Drop-in         | General | "Most", individually ticketable | 'Staff Lead', 'Teacher', 'Volunteer' | No |
+| Shows           | General | "Most", individually ticketable |
+| Special Events  | General | "Most", individually ticketable |
+| Volunteer slots | Volunteer | _None_ |
+| Rehearsal slots | _None_ | _None_ |
+
+**Calendar** The Calendar refers to the publicly visible schedule of events.  
+- The Volunteer calendar shows up two ways - it can be displayed the same way as Conference and General with time flowing top to bottom, and events as blocks organized by start time.  Or as a left to right time view with blocks showing exactly how long an event is.  The latter is less mobile friendly, but easier to show what you are really committing to, so we use it as the Volunteer recruitment page.  No other event type has this type of display.
+- Rehearsal Slots are not on any calendar.
+
+**Ticketing**
+- "Most" is labeled in most places as our "Whole Shebang".  Effectively, it covers everything except Master classes, and Volunteer/Rehearsal slots (which are both effectively free).
+- "Conference" is 1:1 with the stuff on the Conference calendar.
+- "Individually Ticketable" means that in addition to any packages, we can also attach this event to a ticket that explicitly includes this event.  A ticket can include more than 1 event.
 
