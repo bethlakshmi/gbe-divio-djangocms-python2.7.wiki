@@ -6,12 +6,14 @@ The scheduling system has these types of events, each with some particular quali
 
 - Classes:
     - Master
-    - Conference
+    - Conference - Lecture, Panel, Workshop, Movement
     - Drop-in
 - Shows
 - Special Events 
 - Volunteer slots
 - Rehearsal slots
+
+As of the refactor in Dec. 2022, the leaf nodes of this tree are how we actually store the data.  Everything else (like "Classes", "Conference") is a concept that we use for sanity, but not directly expressed in the data.
 
 # Schedule Management
 _Current Permissions needed:_  'Scheduling Mavens', 'Admins'
@@ -116,4 +118,17 @@ Types define a lot of stuff, including:
 "Special users" = users who *are* interacting with the Expo in some approved/assigned/designated way.  This includes users given explicit privileges (like Act Coordinators), but in this context, it also means folks like teachers or performers - who are special during the time of the conference they are helping with, but then not special outside of that context.
 
 In doing a refactor, I realized a lot of this is hard coded and it deserved a giant table for non-coders.  Perhaps in the long run, we could refactor this into logic that is controllable in the database.  It would be a must-have for more than 1 conference to use it.  For us, we've never changed it, so it hardly seems necessary.
+
+| Type            | Calendar |
+|-----------------|--------- |
+| Lecture         | 
+| Panel           | 
+| Workshop        | 
+| Movement        | 
+| Master          | 
+| Drop-in         | 
+| Shows           | 
+| Special Events  | 
+| Volunteer slots | 
+| Rehearsal slots | 
 
