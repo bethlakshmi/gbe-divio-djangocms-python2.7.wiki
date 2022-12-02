@@ -119,19 +119,19 @@ Types define a lot of stuff, including:
 
 In doing a refactor, I realized a lot of this is hard coded and it deserved a giant table for non-coders.  Perhaps in the long run, we could refactor this into logic that is controllable in the database.  It would be a must-have for more than 1 conference to use it.  For us, we've never changed it, so it hardly seems necessary.
 
-| Type            | Calendar | Ticketing | Assignable Roles | Volunteer Slots | Public User |
-|-----------------|--------- | --------- | -----------------|-----------------|-------------|
-| Lecture         | Conference | "Most", and "Conference" | 'Teacher' | No |
-| Panel           | Conference | "Most", and "Conference" | 'Moderator', 'Panelist' | No |
-| Workshop        | Conference | "Most", and "Conference" | 'Teacher' | No |
-| Movement        | Conference | "Most", and "Conference" | 'Teacher' | No |
-| Master          | General | individually ticketable | 'Teacher', 'Volunteer' | No |
-| Drop-in         | General | "Most", individually ticketable | 'Staff Lead', 'Teacher', 'Volunteer' | No |
-| Shows           | General | "Most", individually ticketable | 'Producer', 'Technical Director', 'Stage Manager' | Yes |
-| Special Events  | General | "Most", individually ticketable | 'Staff Lead' | Yes |
-| Volunteer slots | Volunteer | _None_ | _None_ | No |
-| Rehearsal slots | _None_ | _None_ | _None_ | No |
-| Staff Area*     | _None_ | _None_ | 'Staff Lead' | Yes |
+| Type            | Calendar | Ticketing | Assignable Roles | Volunteer Slots | Public User | Special User | Email |
+|-----------------|--------- | --------- | -----------------|-----------------|-------------|--------------|-------|
+| Lecture         | Conference | "Most", and "Conference" | 'Teacher' | No | Can show interest before scheduled time, Can evaluate after scheduled time | Teacher can see who is interested | Conference Coordinator can email all Conference Classes collectively, they can also see individual emails for each class |
+| Panel           | Conference | "Most", and "Conference" | 'Moderator', 'Panelist' | No | Can show interest before scheduled time, Can evaluate after scheduled time | Teacher can see who is interested | Conference Coordinator can email all Conference Classes collectively, they can also see individual emails for each class |
+| Workshop        | Conference | "Most", and "Conference" | 'Teacher' | No | Can show interest before scheduled time, Can evaluate after scheduled time | Teacher can see who is interested | Conference Coordinator can email all Conference Classes collectively, they can also see individual emails for each class |
+| Movement        | Conference | "Most", and "Conference" | 'Teacher' | No | Can show interest before scheduled time, Can evaluate after scheduled time | Teacher can see who is interested | Conference Coordinator can email all Conference Classes collectively, they can also see individual emails for each class |
+| Master          | General | individually ticketable | 'Teacher', 'Volunteer' | No | Can show interest before scheduled time | Teacher can see who is interested | Schedule Mavens, Registrar, Volunteer Coordinator, Staff Lead - can mail to any or all |
+| Drop-in         | General | "Most", individually ticketable | 'Staff Lead', 'Teacher', 'Volunteer' | No | Can show interest before scheduled time | Teacher can see who is interested | Schedule Mavens", Registrar, Volunteer Coordinator can email all Drop-in class participants (filterable by role) collectively for all drop-in classes in a conference |
+| Shows           | General | "Most", individually ticketable | 'Producer', 'Technical Director', 'Stage Manager' | Yes | Can show interest before scheduled time | Performers can sign up for rehearsals and set act tech info, Staff leads, Stage Managers and other privileged users get show dashboard | Producer, Technical Director, Stage Manager, Act Coordinator, Schedule Mavens, Registrar, Volunteer Coordinator, Staff Lead - can mail to any or all |
+| Special Events  | General | "Most", individually ticketable | 'Staff Lead' | Yes | Can show interest before scheduled time | Report available for Staff leads of event to show volunteers | Schedule Mavens, Registrar, Volunteer Coordinator, Staff Lead - can mail to any or all |
+| Volunteer slots | Volunteer | _None_ | _None_ | No | Can signup for upcoming slots, this may or may not require approval.  Only available if there are not yet enough volunteers for the slot | Staff leads and other privileged users can approve if approval is required. They also can get a report of all the slots in their Staff Area, Special Event, or Show | For email, treated as a sub-part of any event that is is parent.  Also emailable through Staff Areas | 
+| Rehearsal slots | _None_ | _None_ | _None_ | No | _None_ | Performers can sign up for slot as long as the slot is not full | Part of show dashbaord (see Shows) | 
+| Staff Area*     | _None_ | _None_ | 'Staff Lead' | Yes | _None_ | _None_ | Schedule Mavens, Staff Lead, Registrar, Volunteer Coordinator can email Volunteers in any Staff Area |
 
 **Staff Areas** - are not truly events, they are a way to collect events.  They don't have start/end times, but they can have a leader and a description.  A Staff area is mostly good for collecting volunteer slots - for example the Audio Director may want to have a way to look at all Audio volunteer slots for all shows.
 **Calendar** The Calendar refers to the publicly visible schedule of events.  
@@ -143,3 +143,5 @@ In doing a refactor, I realized a lot of this is hard coded and it deserved a gi
 - "Conference" is 1:1 with the stuff on the Conference calendar.
 - "Individually Ticketable" means that in addition to any packages, we can also attach this event to a ticket that explicitly includes this event.  A ticket can include more than 1 event.
 
+**Email**
+Primarily refers to the functionality in Special -> Contact -> Roles by Email.  In general, if the role can be attached to the event, then it can be emailed.  The bulk email functionality gives different access to different users, which is what's being described.  In various reports and tables, a privileged user can also see individual emails and make contact from there, but that's not what this is describing.
