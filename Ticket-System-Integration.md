@@ -15,8 +15,9 @@ Under the covers, all 3 use the same data stores, so, technically, it is possibl
 ## Setting up Eventbrite:
 
 All of the Eventbrite integration relies on 2 data points:
-1. An Oath API token granted by the Eventbrite account holder.  This should be treated as a shared secret and it's kept within our database, to avoid exposing it in code.  This is an authentication credential for every API call.
+1. An Oauth API token granted by the Eventbrite account holder.  This should be treated as a shared secret and it's kept within our database, to avoid exposing it in code.  This is an authentication credential for every API call.
 2. Organization ID - to disambiguate GBE tickets from other tickets an account holder or institution may use, all sync originates from an "organization" - this could be GBE (every year of GBE), or GBE13 (this year's conference) - but there can be only 1.  All events, tickets and purchases are found if and only if they are for an event that is being held for this organization.
+3. (optional) Organizer ID - not the same thing as Organization - if the account for this Oauth token has more than one "Organizer Profile" - this is helpful to avoid getting future events that aren't for the Expo.  The organizer ID is the set of digits at the end of the organizer URL.  For example "https://www.eventbrite.com/organizations/info/profile/58631446153" - in this case "58631446153" is the organizer id.
 
 If you attempt a manual "Sync" via either of the management pages previously mentioned, the system will attempt to walk you through it if any data is missing, but the way to set up this system is as follows:
 
