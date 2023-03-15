@@ -73,5 +73,10 @@ We have two management pages in Special - Tickets and Ticket Transactions - the 
 
 Lastly - the command "python manage.py sync_eb_transactions" will do the effect of BOTH of these sync buttons and sync everything chained to this organization id automatically.  If run on a command line, it will report logs and system output.  It is meant to be linked into a cron job..
 
+As of #404 - there are now two new features in EB syncing that the other mechanisms do not have:
+
+- Refunds - the sync will get ALL transaction (ticket) states.  If the state is "Not Attending", then the transaction is REMOVED from our system, as it's considered refunded or at least not valid anymore.  All other known eventbrite states get synced as valid transactions.  If there is an unrecognized state, the system will throw an error.  This is visible on the transaction sync page if it's done manually.
+- Attendee changes - the "Purchaser" and the account linked in our system is pulled from the information that Eventbrite gives as the "attendee" - NOT the "ticket buyer".  As of #404, if we change the "attendee" in Eventbrite, the GBE will sense it on the next sync and will switch the Purchaser on the GBE side to that new attendee.  As with all other transaction syncs, it will attempt to match it up to an account based on the email and the user's account's "purchase email" (formerly BPT email) - which is their regular account email unless we've configured it differently.
+
 ## Brown Paper Tickets
 
