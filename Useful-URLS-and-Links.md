@@ -40,7 +40,7 @@ https://burlesque-expo-stage.us.aldryn.io/
 <td>Shows</td><td>/scheduling/view_list/Show?conference=GBE2016</td>
 </tr>
 <tr>
-<td>Volunteer Opportunities</td><td>/scheduling/view_list/Volunteer/?conference=GBE2016<br>
+<td>Volunteer Opportunities</td><td>/scheduling/view_list/Volunteer/?conference=GBE2016<br><br>
 Also has a filter for staff area at the top.  It's a GET filter, so if you invoke it, you can also copy that URL and have it repeat the filter.</td>
 </tr>
 </table>
