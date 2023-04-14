@@ -77,4 +77,7 @@ Exports in guidebook format the calendar bookings of the current conference.
 <tr>
 <td>ticket lists</td><td>/ticketing</td>
 </tr>
+<tr>
+<td>news list</td><td>/news/list</td>
+</tr>
 </table>
