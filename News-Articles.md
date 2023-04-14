@@ -17,6 +17,8 @@ The articles are visible in the following ways:
 
 * **Individual Articles** (/news/view/<_slug_>) - any article can be statically referenced by its slug (so if the slug changes, the link is broken).  For any non-admin, this can only be the published articles.  Unpublished article access gives a 404 error.
 
+Lists show the summary (if one is available), which is limited in size, but optional.  Content can only be seen when the article is viewed on it's own page.
+
 # Publication Logic
 
 An article has three publication settings:
@@ -32,9 +34,18 @@ That means that:
 - on an available now article, if you edit it, it bumps up to the top of the list.  If that's not what you want, set a publication date in the past to fix it in the list.
 - on an article with a publication date, editing it does nothing... it stays with the publication date as the date for the sort order.  If that's not what you want, after it's gone public, set it to "available now" and it'll defer back to the updated date.
 
-# Creator Logic
+# Author Logic
 
-Each article has an author.  The author is whoever created the article in the first place.  Any subsequent editors are not tracked, and an article can have exactly 1 author.  This is all custom code, and can be changed, I just wanted to keep it simple.
+Each article has an author (aka creator).  The author is whoever created the article in the first place.  Any subsequent editors are not tracked, and an article can have exactly 1 author.  This is all custom code, and can be changed, I just wanted to keep it simple.
 
 This logic is invisible to users - when they edit/create an article, there is no setting for "creator". However, an Admin can go to "/admin/gbe/article/" and pick the article and change the creator to ANY user with a profile.  
 
+# Management
+
+The Special Menu offers access to all users who can send email - which is nearly everyone.... but see the Special Privileges section for the lists.
+
+It's Special -> Manage -> News Articles.
+
+It's a fairly simple tool.  A list of all current articles, with publication status, date, author, title, slug, summary, and management buttons.  All users have all access to each other's work, there's no segmentation of privileges.  Delete is really "delete" - there's no copy preserved other than in database backups.  It does have an "are you sure?" modal.
+
+The "View" option shows what users will see, but uses a URL that isn't accessible to regular users.  To get that URL, publish the article, and then view it through a public list.  I had to hack this this way to give non-Admins access to view an article before it was published.  When viewing articles through the manage list, any unpublished article shows with a little warning note to remind users it's not public.
