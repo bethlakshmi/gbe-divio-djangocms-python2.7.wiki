@@ -58,6 +58,8 @@ from django.core.urlresolvers import reverse
         * Scheduling Mavens
         * Vendor Coordinator
         * Volunteer Coordinator
+    * News Articles
+        * Anyone who can email users - ie, all the privileges under "Contact -> Bidders by Email", "Contact -> Roles by Email" and Mail to Person view (attached to Manage Users) - which adds Ticketing - Admin
     * Tickets',
         * Ticketing - Admin
         * Ticket Transactions
