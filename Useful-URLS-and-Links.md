@@ -39,6 +39,10 @@ https://burlesque-expo-stage.us.aldryn.io/
 <tr>
 <td>Shows</td><td>/scheduling/view_list/Show?conference=GBE2016</td>
 </tr>
+<tr>
+<td>Volunteer Opportunities</td><td>/scheduling/view_list/Volunteer/?conference=GBE2016<br>
+Also has a filter for staff area at the top.  It's a GET filter, so if you invoke it, you can also copy that URL and have it repeat the filter.</td>
+</tr>
 </table>
 
 The "GBE2016" is the slug for the conference.  Slugs can be set in the Admin pages, each conference has a slug.  So, if you want GBE 2015, it's "GBE2015" unless someone changes the slug.
