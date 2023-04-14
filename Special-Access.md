@@ -60,11 +60,11 @@ from django.core.urlresolvers import reverse
         * Volunteer Coordinator
     * News Articles
         * Anyone who can email users - ie, all the privileges under "Contact -> Bidders by Email", "Contact -> Roles by Email" and Mail to Person view (attached to Manage Users) - which adds Ticketing - Admin
-    * Tickets',
+    * Tickets,
         * Ticketing - Admin
         * Ticket Transactions
         * Ticketing - Transactions
-    * Users',
+    * Users,
         * Act Coordinator
         * Class Coordinator
         * Costume Coordinator
