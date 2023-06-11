@@ -71,6 +71,7 @@ We do a lot of stuff to communicate with bidders and those who have been schedul
 | Bidding | Can create, edit, and submit.  After submission - can view | Can view |
 | Emails*  | Receives emails sent via "Contact -> Bidders by Email".  Changes to a bid's scheduling (ie, Act withdrawn, rejected) sent to contact.  | Receives emails sent via "Contact -> Roles by Email" and via the Show Dashboard. |
 | Personal Schedules** | Events not shown on contact's schedule | Events shown on all member's schedules |
+| Badging and Comps | Don't get badges, don't get comps | All members get any badges and comps they are entitled to based on their participation. |
 
 
 
