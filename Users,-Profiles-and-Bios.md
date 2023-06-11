@@ -62,3 +62,17 @@ Another responsibility of the Scheduler system is counting.  It keeps track of h
 So - "count" is really a factor of what role and how many PeopleAllocations, not really how many users.
 
 # Use Cases
+
+We do a lot of stuff to communicate with bidders and those who have been scheduled into various events.  Here's a general break down of how that works, particularly in light of troupes where the troupe (bio) contact may or may not be a member of that group.  For soloists (teachers or performers), the person holding that bio gets all the things listed in both bio contact and bio membership.
+
+| Use Case  | Bio Contact | Bio Membership |
+| --------- | -------------- | ----------- |
+| Bio management | Can create, edit and (for troupes) change membership. Can Delete if the bio hasn't been used in any active bid/event in any expo. | Can see all parts of the bio. |
+| Bidding | Can create, edit, and submit.  After submission - can view | Can view |
+| Emails[^1]  | Receives emails sent via "Contact -> Bidders by Email".  Changes to a bid's scheduling (ie, Act withdrawn, rejected) sent to contact.  | Receives emails sent via "Contact -> Roles by Email" and via the Show Dashboard. |
+| Personal Schedules[^2] | Events not shown on contact's schedule | Events shown on all member's schedules |
+
+
+
+[^1]: Note - if a contact is not a member, the contact won't get communication targeted at the people who are scheduled for an event.
+[^2]: Includes the schedules shown on the user's Dashboard, the Welcome letter mailed and given to the user, and reports showing schedules.
