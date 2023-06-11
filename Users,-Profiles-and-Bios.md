@@ -1,0 +1,26 @@
+As of June 2023, we have a new way of relating to users.  There's no big difference in any of our flows, but the way the whole things works is subtly different, and will most deeply affect admins.  Hopefully for the better.
+
+# The Basic Idea
+
+**Users** are the basic Django construct.  They haven't changed, in fact they are very hard to change.  Any Django-based add on that we would use expects users to work like they do in Django out of the box, so it's not great to change them.  Users are the most simple basics about a person and their login - username, email, password, last login, first and last name.  And then all the privileges & roles we give them.  In the June 2023 redesign, I made sure that users are also the bedrock of our scheduling, which previously depended on our other business logic.  This should speedup any case were a user wants to see their schedule - the search should be a lot simpler and faster.  We have added a check to make sure that a user doesn't make two user accounts with the same email.
+
+**Profiles** are an add-on to users to give us what we want per-user that Django doesn't give us - like phone (required for any interacting w the expo in any way we rely on -- volunteers, performers, teachers, etc).  Also email preferences, location, and all the other stuff you see in Update Profile, which is a blend of user data and profile data.  We expect User + Profile to be 1 to 1 to actual human being.  They can (and do!) outwit us by using 2 different emails... but this is a core assumption.
+
+**Bios** replaces the old concepts of Persona, Performer and Troupe.  A bio is the public information about a contributor to the Expo which the participant can tweak at any time.  They connect a Bio to a bid (Act, Class, Costume - costume is optionally connected to a bio), and can have numerous bios with the same name, as long a they have different labels.  This lets us offer things like a different teacher bio vs. performer bio for a person who's doing both things.  In the new world, a Bio doesn't care if you are 1 person or many people.  A bio is a bio.  There's 1 per act, class or costume. 
+
+Every Bio has a "contact" who is the owner of that bio.  Technically, any bio could have a "contact" and then a set of people who are actually performing, but in practice, with solo performers the contact and the person performing are the same, while with troupes, the contact MAY be one of the performers, but doesn't have to be.  There's a delineation between who is scheduled for stuff vs. who's in charge of dealing with the bio and the scheduling.  A big part of this refactor was cleaning and clarifying this.
+
+**Businesses** there's no change to businesses here, but it bears pointing out that Businesses do NOT equal Bios.  Businesses are like Bios - in that they give a public description of something and are used as part of vendor bidding.  But there's some subtle differences - most importantly - all users attached to a business are equal owners, anyone can change anything, and businesses aren't scheduled for events.  We have vendor hours, but we don't book them for this and we don't really need to.  So Bios and Businesses are NOT interchangeable.
+
+# Design of Scheduling
+
+This section is most relevant to developers.  A big part of the new design is to clarify our three bits of the system:
+1 - GBE - all bidding activity and management, public bios, user data, access control, reporting, email contacts and anything that crosses over between systems.  When in doubt - put in GBE.
+2 - Scheduler - the core of which is Events (things that have a start/end time, a title and description) which then have locations and people assigned to them.
+3 - Ticketing - who paid for what - focuses on taking data from a payment system and integrating it with our data.
+
+Now, all 3 match to a django User, and have their own expressions of their view of the user when necessary.
+
+Ticketing uses a "Purchaser" - which hasn't changed.
+
+As of this redesign, Scheduler uses "People" and "PeopleAllocations".  People are the schedulable elements that get linked to an event.  There's a nuance here that you allocate collections of people as a unit when you allocate troupes.  Individual troupe members don't join/quit and event - they join/quit the troupe.  Example - if the Expositionettes for 2023 are in the Main Event and one of them gets busy that night, they withdraw from the Expositionettes, they don't with draw from the Main Event show and the Main Event rehearsal.  As such, we have "People" with is one more Users who are booked for something.  People also includes a link to class name & id (i.e. the model class in GBE and the object's primary key), which gives GBE a way to say "this is the entity in my logic that is represented by this group of people".  I specifically chose a loose coupling here rather than a direct ForeignKey or ManytoMany relationship to allow the flexibility to expand GBE model classes without having to make further changes to Scheduler.  Scheduler should never, ever care what the class name and class id are - it should just pass them along via any IDD call.
