@@ -2,13 +2,21 @@ As of June 2023, we have a new way of relating to users.  There's no big differe
 
 # The Basic Idea
 
+## Users
+
 **Users** are the basic Django construct.  They haven't changed, in fact they are very hard to change.  Any Django-based add on that we would use expects users to work like they do in Django out of the box, so it's not great to change them.  Users are the most simple basics about a person and their login - username, email, password, last login, first and last name.  And then all the privileges & roles we give them.  In the June 2023 redesign, I made sure that users are also the bedrock of our scheduling, which previously depended on our other business logic.  This should speedup any case were a user wants to see their schedule - the search should be a lot simpler and faster.  We have added a check to make sure that a user doesn't make two user accounts with the same email.
 
+## Profiles
+
 **Profiles** are an add-on to users to give us what we want per-user that Django doesn't give us - like phone (required for any interacting w the expo in any way we rely on -- volunteers, performers, teachers, etc).  Also email preferences, location, and all the other stuff you see in Update Profile, which is a blend of user data and profile data.  We expect User + Profile to be 1 to 1 to actual human being.  They can (and do!) outwit us by using 2 different emails... but this is a core assumption.
+
+## Bios
 
 **Bios** replaces the old concepts of Persona, Performer and Troupe.  A bio is the public information about a contributor to the Expo which the participant can tweak at any time.  They connect a Bio to a bid (Act, Class, Costume - costume is optionally connected to a bio), and can have numerous bios with the same name, as long a they have different labels.  This lets us offer things like a different teacher bio vs. performer bio for a person who's doing both things.  In the new world, a Bio doesn't care if you are 1 person or many people.  A bio is a bio.  There's 1 per act, class or costume. 
 
 Every Bio has a "contact" who is the owner of that bio.  Technically, any bio could have a "contact" and then a set of people who are actually performing, but in practice, with solo performers the contact and the person performing are the same, while with troupes, the contact MAY be one of the performers, but doesn't have to be.  There's a delineation between who is scheduled for stuff vs. who's in charge of dealing with the bio and the scheduling.  A big part of this refactor was cleaning and clarifying this.
+
+## Businesses
 
 **Businesses** there's no change to businesses here, but it bears pointing out that Businesses do NOT equal Bios.  Businesses are like Bios - in that they give a public description of something and are used as part of vendor bidding.  But there's some subtle differences - most importantly - all users attached to a business are equal owners, anyone can change anything, and businesses aren't scheduled for events.  We have vendor hours, but we don't book them for this and we don't really need to.  So Bios and Businesses are NOT interchangeable.
 
@@ -19,8 +27,38 @@ This section is most relevant to developers.  A big part of the new design is to
 2 - Scheduler - the core of which is Events (things that have a start/end time, a title and description) which then have locations and people assigned to them.
 3 - Ticketing - who paid for what - focuses on taking data from a payment system and integrating it with our data.
 
-Now, all 3 match to a django User, and have their own expressions of their view of the user when necessary.
+Now, all 3 match to a Django User, and have their own expressions of their view of the user when necessary.
 
 Ticketing uses a "Purchaser" - which hasn't changed.
 
-As of this redesign, Scheduler uses "People" and "PeopleAllocations".  People are the schedulable elements that get linked to an event.  There's a nuance here that you allocate collections of people as a unit when you allocate troupes.  Individual troupe members don't join/quit and event - they join/quit the troupe.  Example - if the Expositionettes for 2023 are in the Main Event and one of them gets busy that night, they withdraw from the Expositionettes, they don't with draw from the Main Event show and the Main Event rehearsal.  As such, we have "People" with is one more Users who are booked for something.  People also includes a link to class name & id (i.e. the model class in GBE and the object's primary key), which gives GBE a way to say "this is the entity in my logic that is represented by this group of people".  I specifically chose a loose coupling here rather than a direct ForeignKey or ManytoMany relationship to allow the flexibility to expand GBE model classes without having to make further changes to Scheduler.  Scheduler should never, ever care what the class name and class id are - it should just pass them along via any IDD call.
+As of this redesign, Scheduler uses "People" and "PeopleAllocations".  
+
+## People
+
+**People** are the schedulable elements that get linked to an event.  There's a nuance here that you allocate _collections_ of people as a unit when you allocate troupes.  Individual troupe members don't join/quit an event - they join/quit the troupe.  Example - if the Expositionettes for 2023 are in the Main Event and one of them gets busy that night, they withdraw from the Expositionettes, they don't with draw from the Main Event show and the Main Event rehearsal.  As such, we have "People" with is one more Users who are booked for something.  You could argue that a member not doing a certain show does NOT kick them out of a troupe because the troupe will do many other shows, rehearsals and venues - which is completely true.  But we only care about their involvement in GBE, and for the most part, a "troupe" is defined by how they participate with us.
+
+**People** also includes a link to class name & id (i.e. the model class in GBE and the object's primary key), which gives GBE a way to say "this is the entity in my logic that is represented by this group of people".  I specifically chose a loose coupling here rather than a direct ForeignKey or ManytoMany relationship to allow the flexibility to expand GBE model classes without having to make further changes to Scheduler.  Scheduler should never, ever care what the class name and class id are - it should just pass them along via any IDD call.
+
+People are 1:1 to with the given class name & id.  While scheduler doesn't care about this, it means there is exactly 1 People for each Bio and for each Profile... at most.  If a user never ever gets involved with any event in the Expo, they won't get a People object in scheduler.  So two examples:
+- A participant in GBE who buys a Whole Shebang but doesn't use our "favorites" feature, doesn't bid, and doesn't volunteer for anything - will not have a People object.  If that participant then does any of the above and gets attached in any way to an event, a People object will be created.
+- A participant like Devastasia has several People objects attached to her - she's got 1 for her Profile for volunteering for something.  She may have 1 for her teacher Bio because she teaches classes, 1 for performer Bio from MC'ing and performing as a soloist, and she's sharing the Beautease, Expo Coven, and Peacemaker Corps troupe bios, although she's not a contact for any of them.  Now... she could have a separate Bio for being an MC vs. being a performer in a show - but if she only has 1 Bio for 2 roles in 2 shows, then she only has 1 People object.
+
+## People Allocations
+
+**PeopleAllocations** are the data link between People and Events - a teacher teaching a class, a troupe doing an act in a Show, a volunteer volunteering - are all allocations.  In the previous design we used "ResourceAllocations" for everything - both people and locations. This created a long line of inherited models to provide the abstraction necessary to accommodate that ambiguity.  In short - it wasn't worth it.  It both required an unnecessarily large set of database joins, and a real research project to build or debug anything new.  Now - PeopleAllocations allocate people.  And ResourceAllocations allocate locations.  Someday in the future, I hope to remove the Resource Allocations and simplify location booking too, but that's outside of the current scope.
+
+**PeopleAllocations** holds the nature of the commitment - for example is there a role?  If there's an act involved, there's also an Ordering object attached to the PeopleAllocation to describe the act, if it's featured, an MC or what have you, and what the act's order is in the show. But the core of a PeopleAllocation is that it connects 1 event to 1 group of people.  When the person is unbooked, the PeopleAllocation is destroyed, but the People remain.
+
+Going back to our example -
+- Devastasia - if Devastasia MCs Star Bras and then performs in the Deacon Giles Opening Night show but uses the same Bio for both activities, then she's actually got 3 different PeopleAllocations - 1 for MC of Star Bras attaching the show to her and her Bio with the role of "Performer", with a special note that she's an MC and so she's shown as a featured performer on the event, 1 as a "Performer" for the rehearsal for Star Bras, same People object, 1 for being a performer in the Deacon Giles show... which didn't have any rehearsals.  If she also teaches, she'll have another PeopleAllocation, with the role of Teacher.  They could all use the same Bio, but they reflect different types of involvement.
+- Brilee - OTOH - a super duper volunteer - is part of 4 PeopleAllocations for her role in the Expo Coven, and the Peacemaker corps (but she shares these w. the rest of the troupes) two shows, two rehearsals, and then her Profile is a People object with MANY PeopleAllocations for all the stuff she volunteered for.  Since she did not teach or perform solo, she needs no soloist Bio.
+
+## Counting
+
+Another responsibility of the Scheduler system is counting.  It keeps track of how many commitments of what type are associated with a given Event and it holds the knowledge of what the maximum count can be.  For example:
+- there's a maximum volunteer count, and a number of volunteers currently approved for a given Event.  Hiding the event when we are at the Max is GBE's job, but reporting a warning when booking a volunteer and going over the max - is the Scheduler's job.
+- there's a max count of performers per rehearsal.  In this case, the count is the acts, not the people.  A troupe of 12 is 1, a soloist is 1.  Same division of labor - Scheduler reports the max and the count of current allocations, GBE chooses not to over rehearsal slots that are at capacity.
+
+So - "count" is really a factor of what role and how many PeopleAllocations, not really how many users.
+
+# Use Cases
