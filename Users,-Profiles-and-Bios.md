@@ -69,6 +69,7 @@ We do a lot of stuff to communicate with bidders and those who have been schedul
 | --------- | -------------- | ----------- |
 | Bio management | Can create, edit and (for troupes) change membership. Can Delete if the bio hasn't been used in any active bid/event in any expo. | Can see all parts of the bio. |
 | Bidding | Can create, edit, and submit.  After submission - can view | Can view |
+| Act Tech Info | Can set tech info (including rehearsals), get reminders when tech info is incomplete | Can view the tech info sheet the same way it's seen on the show dashboard. |
 | Emails*  | Receives emails sent via "Contact -> Bidders by Email".  Changes to a bid's scheduling (ie, Act withdrawn, rejected) sent to contact.  | Receives emails sent via "Contact -> Roles by Email" and via the Show Dashboard. |
 | Personal Schedules** | Events not shown on contact's schedule | Events shown on all member's schedules |
 | Badging and Comps | Don't get badges, don't get comps | All members get any badges and comps they are entitled to based on their participation. |
