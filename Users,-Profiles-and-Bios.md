@@ -75,4 +75,5 @@ We do a lot of stuff to communicate with bidders and those who have been schedul
 
 
 *: Note - if a contact is not a member, the contact won't get communication targeted at the people who are scheduled for an event.
+
 **: Includes the schedules shown on the user's Dashboard, the Welcome letter mailed and given to the user, and reports showing schedules.
