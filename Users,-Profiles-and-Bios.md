@@ -79,3 +79,6 @@ We do a lot of stuff to communicate with bidders and those who have been schedul
 *: Note - if a contact is not a member, the contact won't get communication targeted at the people who are scheduled for an event.
 
 **: Includes the schedules shown on the user's Dashboard, the Welcome letter mailed and given to the user, and reports showing schedules.
+
+# FYI 
+When this change was made, the migration touched all act, class and costume bids, all events, all bios, and all profiles.  Areas that tracked a "last update" field will show the date of the migration rather than the last time a user touched the data.  This is particularly relevant to all bids where the last updated date/time is shown on the review summary pages.
