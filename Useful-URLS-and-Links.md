@@ -53,6 +53,7 @@ The "GBE2016" is the slug for the conference.  Slugs can be set in the Admin pag
 - **event_id** = the unique id for this event, the gbe event, not any particular scheduling instance.  All scheduled times are shown with the event on this page.
 
 # CALENDAR Paths	
+## Default calendar
 /calendar/<_calendar type_>?
 
 - **calendar type:**  One of the following words:
@@ -60,18 +61,30 @@ The "GBE2016" is the slug for the conference.  Slugs can be set in the Admin pag
   - Conference = conference classes
   - Volunteer = the volunteer opportunities (not the staff areas, just the volunteer slots)
 
-That gives the first day of the default conference (first current or upcoming conference).
+That gives the first day of the latest conference - either the first upcoming or current conference, or the most recent past conference if no current conference is available.
 
-Add ons in the GET request:
-- day=mm-dd-yyyy = shows the events of the given calendar type for the given day.
+## Calendar for a Day
+/calendar/<_calendar type_>/<_day_>?
+
+- **calendar type:**  Same as above for default calendar.
+- **day:** mm-dd-yyyy = shows the events of the given calendar type for the given day.  This has to be a ConferenceDay assigned to the Conference (in the admin).  
+
+## Add on for either case:
 - conference=<_conference_slug_> - the shortened form of the conference, typically GBEYYYY or GBEYYYY_summer - gets the first day of the given conference (unless also used with day)
 
+## Volunteer Calendar
+/scheduling/volunteer_signup?day=<_day_>
 
-## Privileged Calendar paths
+- Optional - **day:** mm-dd-yyyy = shows the events of the given calendar type for the given day.  This has to be a ConferenceDay assigned to the Conference (in the admin).  Same as the regular calendar, but the format is different.
 
-/scheduler/export_calendar/
+The volunteer calendar displays quite differently, with popups describing the commitments, an ability to volunteer directly from the calendar and a view built to show ALL volunteer events for a given day - which can get very long, so time is displayed left to right, and events are shown top to bottom.
 
-Exports in guidebook format the calendar bookings of the current conference.
+It requires that the person be logged in with a user account and active profile to see it.  Trying to get to it without being logged in will trigger the system to send you to a login/account generation flow with an alert message.
+
+In order to sign up, the volunteer must also have a first name, last name and phone number in their profile (normally not required), and not having these will trigger an in-popup request to enter them.
+
+NOTE:  The ?day=<day> part of this URL won't work with our menu system active logic.  It's not advisable to put this into the menu system, anyway - because we need the user to be logged in, so showing day-by-day volunteering in the menu system is a bit of a tease.  If we want that, let me know - it is possible to create logged-in-only menu items.
+
 
 # OTHER Paths	
 <table>
