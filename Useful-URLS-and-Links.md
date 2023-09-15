@@ -47,6 +47,8 @@ Also has a filter for staff area at the top.  It's a GET filter, so if you invok
 
 The "GBE2016" is the slug for the conference.  Slugs can be set in the Admin pages, each conference has a slug.  So, if you want GBE 2015, it's "GBE2015" unless someone changes the slug.
 
+Volunteer events also have a filter for staff areas.  The filter adds "staff_area=<id of area>" for each staff area selected.  The ID is the obscure reference number of that staff area for that conference.  The outcome is deterministic, but not easy to read.  So good for emails, but not great looking.  Also not good for menu inclusion because GET request fields are not parsed by our active menu item logic.
+
 # Specific Events
 /scheduling/details/<_event_id_>
 
