@@ -87,5 +87,5 @@ We do a lot of stuff to communicate with bidders and those who have been schedul
 When this change was made, the migration touched all act, class and costume bids, all events, all bios, and all profiles.  Areas that tracked a "last update" field will show the date of the migration rather than the last time a user touched the data.  This is particularly relevant to all bids where the last updated date/time is shown on the review summary pages.
 
 There were 2 migration events:
-1. - June/July - to move the Troupe/Persona to Bio and create the People concept.
-1. - September - to change troupe membership management and move act commitments to the People level
+1. June/July - to move the Troupe/Persona to Bio and create the People concept.
+1. September - to change troupe membership management and move act commitments to the People level
