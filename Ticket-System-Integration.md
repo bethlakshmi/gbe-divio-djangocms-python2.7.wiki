@@ -31,9 +31,11 @@ If you attempt a manual "Sync" via either of the management pages previously men
 * Go to your account settings (icon in the upper right corner, pull down, select)
 * Choose Developer Links -> API Keys from the left hand sidebar.
 * If no key is listed, choose "Create API Key".  If a key is listed, use "Show API Key".  Create will walk you through giving information for creating a key.  In either case, be sure that the organization that you will be using for event creation is attached to the key.
-* Copy the "Private Key" and paste it into the Oath entry in the GBE Eventbrite Settings page (from 2)
+* Copy the "Private Token" and paste it into the Oauth entry in the GBE Eventbrite Settings page (from 2)
 * Select the right environment (as explained in 1).
 * Save it.  
+
+<img width="1792" alt="Screenshot 2023-10-18 at 4 35 44 PM" src="https://github.com/bethlakshmi/gbe-divio-djangocms-python2.7/assets/4542707/b766312b-dd02-4523-aef2-c97f5de15a55">
 
 yes - there is no organization set yet, bear with me...
 
@@ -41,9 +43,17 @@ yes - there is no organization set yet, bear with me...
 
 Save it (again).
 
-5. Test it - go back to Special -> Manage -> Tickets - press "Sync with Ticketing System" again.  This time, if all goes well, you'll get a green success message showing the # of events and # of tickets that were uploaded.  Check that these 2 numbers are what you expect when you look at EB.  You should have that many events (upper right -> Manage My Events) for the organizer of the organization id.  And there should be as many tickets as you have made (click on the event listing, and check the "Tickets" item in the sidebar).  That includes any tickets, including hidden ones.
+5. Organizer ID (optional) - don't blame me, I didn't pick these.  The Organizer ID is an optional filter that scopes down the filter to a subset of events run by an organizer.  For example, the Professional Burlesque Society runs the Expo, while the Beautease runs our troupe's various shows.  Scratch owns the organization that holds all this (the organization ID), and then has the different organizers so that we don't import Troupe shows on the Expo site (anymore...).  The organizer ID can be found in the URL when you filter events by organizer, for example:
+
+> https://www.eventbrite.com/organizations/events?org=11222211111
+
+Shows only the events for the given organizer.  In this example, "11222211111" is the organizer ID.
+
+6. Test it - go back to Special -> Manage -> Tickets - press "Sync with Ticketing System" again.  This time, if all goes well, you'll get a green success message showing the # of events and # of tickets that were uploaded.  Check that these 2 numbers are what you expect when you look at EB.  You should have that many events (upper right -> Manage My Events) for the organizer of the organization id.  And there should be as many tickets as you have made (click on the event listing, and check the "Tickets" item in the sidebar).  That includes any tickets, including hidden ones.
 
 **You're done!!**  It's not a bad plan to reset that Oauth Token once and a while.  But this will keep working as long as both Eventbrite and GBE believe the Oauth token and Organizer are there.
+
+> DEBUGGING TIP:  Ticketing events are automatically synced to the currently active conference.  So when a new conference is opened, make sure that events made prior to that conference are properly linked to the right conference.  For example, if GBE2024's Whole Shebang is made while GBE2023 is still running, so we can early bird sell tickets at the 2023 conference - make sure that when the burlesque expo site's GBE2024 conference is set up, the GBE2024 Whole Shebang event is moved to the new conference.  Otherwise, it will happily be hiding in GBE2023, making you crazy.
 
 ## Setting up Paypal:
 
