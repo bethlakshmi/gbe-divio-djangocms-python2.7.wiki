@@ -12,6 +12,25 @@ Under the covers, all 3 use the same data stores, so, technically, it is possibl
 
 # Setup
 
+## Setting up Humanitix:
+
+The settings are in the Admin, in Ticketing, as Humanitix Settings.
+
+Here's how the values work:
+
+| Value | How to use |
+| ----- | ---------- |
+| api_key | The API key for the account Humanitix is syncing to.  Under "Account -> Advanced -> Public API Key" (see below) |
+| organiser_id | An optional filter - if used, then the only events we sync are those for this organizer.  Find the id under "Account -> Hosts" and click on the desired Host.  That will show a url like "https://console.humanitix.com/console/account/hosts/6500d613a66ab3cb5aae3110/details" - the long, inscruitable string ("6500d613a66ab3cb5aae3110" in this example) is the organiser id. Yes Hosts are organisers. |
+| system | live/test = the live site, local/debug = the test site on Divio, and any developer local evironment |
+| active_sync | True - means continue to actively sync, False - means stop syncing.  It's a way to stop a mess, without deleting settings |
+| endpoint | The API endpoint that our system will call for getting data from Humanitix.  There is a staging system, but the main one I use is https://api.humanitix.com |
+| widget_page | The URL of the widget page we've set up.  We do this with Django CMS using the Buy tickets widget.  It can have any URL, so whatever URL we use, should be set here.  If there is nothing set, the system will point to the event's URL on Humanitix. |
+
+Where to find API Key:
+<img width="917" alt="Screenshot 2024-01-02 at 2 41 58 PM" src="https://github.com/bethlakshmi/gbe-divio-djangocms-python2.7/assets/4542707/806b8479-c65e-4729-b37b-1a2fd7e5e8e9">
+
+
 ## Setting up Eventbrite:
 
 All of the Eventbrite integration relies on 2 data points:
@@ -74,6 +93,21 @@ Is done here:
 The developer token and client username are elements that are connected to the BPT account.  Someday I'll write better instructions.  Last Poll Time can be suspicious - it's the last time we actually uploaded anything, not the last time the script or manual sync was run.
 
 # Syncing Functionality
+
+## Humanitix
+Round 3.  We switched to Humanitix both to save money and to get a long wished for functionality - the ability to track the consumption of tickets which are also sold as part of packages.  These tickets are finite resources - for example, our theater shows have only so much occupancy, and yet we won't sell out of that space with Whole Shebangs - so we need to track how those seats are consumed through individual show tickets, Whole Shebang sales, and Socialite sales.  Humanitix is the first system ever to give us that.
+
+Like Eventbrite, Humanitix uses the idea of an Organisation (yeah, spelled the British way) to do filtering.  The API key may have access to multiple hosts, but the optional "organiser_id" limits what we sync to only the 1 Host (aka Organiser).
+
+Syncing works exactly like Eventbrite, although the mechanics of the API are different and the design is different.  We assume that:
+
+ - there is 1 Event per conference - so the Conference is the Event.  That makes the event a lot less interesting.
+ - the ticket types and the ticket packages (which are collections of ticket types) are equivalent to our Ticket Items
+ - Also - ticket types can be linked to our scheduled events (just like ticketed events could)
+ - And Ticket Packages can be specified to be Whole Shebangs or Conference Only - to make it easy to make something show up for almost all of our scheduled events.
+ - we will use the [buy tickets widget](https://humanitix.atlassian.net/wiki/spaces/CS/pages/1228538204/Sell+tickets+and+showcase+events+on+your+website+with+widgets?parentProduct=JSM-Portal&parentProductContentContainerId=10114&initialAllowedFeatures=disable-login-flow.disable-share&locale=en-US#%5BhardBreak%5D%F0%9F%8E%AB-Buy-tickets-widget) that Humanitix gives us.  Which means our old buy tickets page is NOT updated for the new way of looking at tickets.
+ - we do sync regular costs and minimum donations.  We don't sync price lists that are pick lists.
+
 
 ## Eventbrite
 
