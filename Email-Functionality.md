@@ -3,7 +3,7 @@ This site requires an email service to be setup for proper usage.  For new site 
 * Configure SMTP settings - with Divio, this has to be done as an EMAIL_URL - described here:  https://docs.divio.com/en/latest/reference/coding-sending-email.html
     * For local sites, the settings is already configured to adjust to using logs instead of an email service for easier debugging.
 * Configure a cron job as described by [Django Post Office](https://github.com/ui/django-post_office) to regularly send queued mails.  We have never needed more than 1 process, 100 emails per batch (the default).
-* (Optional) Configure a cron job for sending the daily schedule email.  If not configured, the email won't go out but nothing else bad happens.
+* (Optional) Configure a cron job for sending the daily schedule email.  If not configured, the email won't go out but nothing else bad happens. (cron job command:  `python manage.py send_daily_schedule`)
 
 In many places, not all, the site uses django post office.
 
